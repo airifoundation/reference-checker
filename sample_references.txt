@@ -1,0 +1,57 @@
+# Sample References for Testing AIRI Reference Checker
+# This file contains a mix of real and AI-generated fake references
+
+# REAL REFERENCES (should verify successfully)
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. Advances in neural information processing systems, 30.
+
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). Language models are few-shot learners. Advances in neural information processing systems, 33, 1877-1901.
+
+Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2018). Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805.
+
+
+# FAKE REFERENCES (AI hallucinations - should NOT verify)
+
+Smith, J. A., Johnson, M. B., & Williams, R. C. (2023). Advanced techniques for detecting AI-generated academic citations in scholarly manuscripts. Journal of Academic Integrity Studies, 15(3), 234-256.
+
+Anderson, K. L., & Martinez, P. Q. (2024). Comprehensive analysis of reference verification methodologies in the post-plagiarism era. International Review of Research Ethics, 8(2), 112-134.
+
+Thompson, R. S., Davis, E. M., Wilson, J. K., & Garcia, L. A. (2023). Machine learning approaches to identifying fabricated scholarly references. Computational Academic Verification Review, 12(4), 567-589.
+
+
+# REAL REFERENCE WITH POTENTIAL CONTEXTUAL ISSUE
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. nature, 521(7553), 436-444.
+# Note: This is a real paper, but if cited to support claims about quantum computing,
+# it would be contextually incorrect
+
+
+# AMBIGUOUS CASES (may or may not verify depending on database coverage)
+
+Zhang, X., Wang, Y., & Li, H. (2022). Neural architecture search for efficient deep learning models. Proceedings of the International Conference on Machine Learning, 45, 123-135.
+
+
+# NUMBERED STYLE EXAMPLES
+
+[1] Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep learning. MIT press.
+
+[2] Patterson, D. A., Gonzalez, J., Le, Q., Liang, C., Munguia, L. M., Rothchild, D., ... & Dean, J. (2021). Carbon emissions and large neural network training. arXiv preprint arXiv:2104.10350.
+
+[3] Rodriguez, A. B., & Chen, S. T. (2024). Automated reference validation systems for academic publishing. Journal of Digital Scholarship, 7(1), 45-67.
+# ^ This one is fake
+
+[4] Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. arXiv preprint arXiv:2108.07258.
+
+
+# INSTRUCTIONS FOR TESTING
+
+To test this file, run:
+    python airi_reference_checker.py sample_references.txt
+
+Expected results:
+- Real papers (Vaswani, Brown, Devlin, LeCun, Goodfellow, Patterson, Bommasani): VERIFIED
+- Fake papers (Smith, Anderson, Thompson, Rodriguez): NOT FOUND
+- Zhang et al.: May or may not verify (depends on database indexing)
+
+This demonstrates the tool's ability to distinguish between real academic references
+and AI-generated hallucinations.
